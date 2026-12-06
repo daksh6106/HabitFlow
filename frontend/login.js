@@ -24,7 +24,11 @@ form.addEventListener("submit", async (e) => {
 
         });
 
-        const data = await res.json();
+        const text = await res.text();
+console.log("STATUS:", res.status);
+console.log("RESPONSE:", text);
+
+const data = JSON.parse(text);
 
         if(res.ok){
 
@@ -52,3 +56,25 @@ form.addEventListener("submit", async (e) => {
     }
 
 });
+function showToast(message){
+
+    const toast = document.createElement("div");
+
+    toast.innerText = message;
+
+    toast.style.position = "fixed";
+    toast.style.top = "20px";
+    toast.style.right = "20px";
+    toast.style.background = "#4CAF50";
+    toast.style.color = "white";
+    toast.style.padding = "12px 20px";
+    toast.style.borderRadius = "8px";
+    toast.style.zIndex = "9999";
+    toast.style.fontSize = "16px";
+
+    document.body.appendChild(toast);
+
+    setTimeout(()=>{
+        toast.remove();
+    },1000);
+}
