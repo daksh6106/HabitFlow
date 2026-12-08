@@ -22,11 +22,11 @@ async function loadHabits() {
 
     try {
 
-        const response = await fetch(API_URL, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        const response = await fetch(`${API_URL}/api/habits`, {
+    headers: {
+        Authorization: `Bearer ${token}`
+    }
+});
 
         const data = await response.json();
 
